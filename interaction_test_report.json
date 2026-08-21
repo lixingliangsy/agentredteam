@@ -1,0 +1,243 @@
+{
+  "url": "http://localhost:3000",
+  "timestamp": "2026-08-19T05:56:07.714Z",
+  "faq": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "FAQ 区块定位",
+        "ok": true,
+        "detail": "找到 #faq 区块",
+        "timestamp": "2026-08-19T05:56:11.131Z"
+      },
+      {
+        "step": "FAQ 项数量",
+        "ok": true,
+        "detail": "找到 6 个 FAQ 项",
+        "timestamp": "2026-08-19T05:56:11.460Z"
+      },
+      {
+        "step": "第一个 FAQ 问题",
+        "ok": true,
+        "detail": "问题: \"Can I cancel anytime?\"",
+        "timestamp": "2026-08-19T05:56:11.468Z"
+      },
+      {
+        "step": "初始状态",
+        "ok": true,
+        "detail": "展开前: 已折叠",
+        "timestamp": "2026-08-19T05:56:11.468Z"
+      },
+      {
+        "step": "点击第一项展开",
+        "ok": true,
+        "detail": "展开后: 已展开",
+        "timestamp": "2026-08-19T05:56:11.799Z"
+      },
+      {
+        "step": "第一项内容显示",
+        "ok": true,
+        "detail": "内容: \"Yes. Self-serve plans cancel anytime; access continues until period end....\"",
+        "timestamp": "2026-08-19T05:56:11.801Z"
+      },
+      {
+        "step": "点击第二项时第一项折叠",
+        "ok": true,
+        "detail": "第一项状态: 已折叠",
+        "timestamp": "2026-08-19T05:56:12.125Z"
+      },
+      {
+        "step": "第二项成功展开",
+        "ok": true,
+        "detail": "第二项状态: 已展开",
+        "timestamp": "2026-08-19T05:56:12.125Z"
+      },
+      {
+        "step": "第二项内容显示",
+        "ok": true,
+        "detail": "内容: \"No. Start with email signup, then upgrade when ready....\"",
+        "timestamp": "2026-08-19T05:56:12.126Z"
+      },
+      {
+        "step": "截图保存",
+        "ok": true,
+        "detail": "agentredteam_faq_open.png",
+        "timestamp": "2026-08-19T05:56:12.190Z"
+      }
+    ]
+  },
+  "demoModal": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "Demo 按钮查找",
+        "ok": true,
+        "detail": "找到按钮: \"▶ Watch Demo\"",
+        "timestamp": "2026-08-19T05:56:12.534Z"
+      },
+      {
+        "step": "弹窗显示",
+        "ok": true,
+        "detail": "弹窗可见: true",
+        "timestamp": "2026-08-19T05:56:13.083Z"
+      },
+      {
+        "step": "弹窗步骤指示器",
+        "ok": true,
+        "detail": "步骤: \"PRODUCT DEMO · agentredteam · step 1/5\"",
+        "timestamp": "2026-08-19T05:56:13.085Z"
+      },
+      {
+        "step": "5步自动播放完成",
+        "ok": true,
+        "detail": "最终步骤: \"Your turn\"",
+        "timestamp": "2026-08-19T05:56:19.130Z"
+      },
+      {
+        "step": "步骤总数验证",
+        "ok": true,
+        "detail": "弹窗内步骤数: 5",
+        "timestamp": "2026-08-19T05:56:19.131Z"
+      },
+      {
+        "step": "截图保存",
+        "ok": true,
+        "detail": "agentredteam_demo_modal.png",
+        "timestamp": "2026-08-19T05:56:19.214Z"
+      },
+      {
+        "step": "弹窗关闭",
+        "ok": true,
+        "detail": "弹窗已关闭: true",
+        "timestamp": "2026-08-19T05:56:19.545Z"
+      }
+    ]
+  },
+  "filters": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "Leads Inbox 区块定位",
+        "ok": true,
+        "detail": "找到 Leads Inbox 区块",
+        "timestamp": "2026-08-19T05:56:19.851Z"
+      },
+      {
+        "step": "邮箱筛选框",
+        "ok": true,
+        "detail": "找到邮箱筛选框",
+        "timestamp": "2026-08-19T05:56:19.861Z"
+      },
+      {
+        "step": "筛选前行数",
+        "ok": true,
+        "detail": "筛选前: 2 行",
+        "timestamp": "2026-08-19T05:56:19.871Z"
+      },
+      {
+        "step": "筛选后行数变化",
+        "ok": true,
+        "detail": "输入\"test\"后: 2 行",
+        "timestamp": "2026-08-19T05:56:20.741Z"
+      },
+      {
+        "step": "筛选提示文字更新",
+        "ok": true,
+        "detail": "提示: \"2 filtered\"",
+        "timestamp": "2026-08-19T05:56:20.742Z"
+      },
+      {
+        "step": "筛选结果正确性",
+        "ok": true,
+        "detail": "所有筛选行包含\"test\": true, 行数: 2",
+        "timestamp": "2026-08-19T05:56:21.292Z"
+      },
+      {
+        "step": "清空筛选后恢复",
+        "ok": true,
+        "detail": "清空后: 2 行",
+        "timestamp": "2026-08-19T05:56:21.808Z"
+      }
+    ]
+  },
+  "copyButton": {
+    "status": "FAIL",
+    "steps": [
+      {
+        "step": "Studio 区块定位",
+        "ok": true,
+        "detail": "找到 Studio 区块",
+        "timestamp": "2026-08-19T05:56:21.811Z"
+      },
+      {
+        "step": "表单控件数量",
+        "ok": true,
+        "detail": "文本输入: 2, 下拉选择: 1",
+        "timestamp": "2026-08-19T05:56:22.139Z"
+      },
+      {
+        "step": "表单字段分析",
+        "ok": true,
+        "detail": "共 5 个字段",
+        "timestamp": "2026-08-19T05:56:22.140Z"
+      },
+      {
+        "step": "提交按钮",
+        "ok": true,
+        "detail": "找到提交按钮",
+        "timestamp": "2026-08-19T05:56:22.544Z"
+      },
+      {
+        "step": "点击 Run Test",
+        "ok": true,
+        "detail": "按钮文字: \"Run Test\"",
+        "timestamp": "2026-08-19T05:56:22.545Z"
+      },
+      {
+        "step": "结果生成",
+        "ok": true,
+        "detail": "结果长度: 1129 字符",
+        "timestamp": "2026-08-19T05:56:25.589Z"
+      },
+      {
+        "step": "Copy 按钮查找",
+        "ok": true,
+        "detail": "找到 1 个 Copy 按钮",
+        "timestamp": "2026-08-19T05:56:25.590Z"
+      },
+      {
+        "step": "Copy 按钮定位",
+        "ok": true,
+        "detail": "按钮索引: 5",
+        "timestamp": "2026-08-19T05:56:25.604Z"
+      },
+      {
+        "step": "复制成功提示出现",
+        "ok": true,
+        "detail": "Toast 提示可见: true",
+        "timestamp": "2026-08-19T05:56:26.137Z"
+      },
+      {
+        "step": "剪贴板读取",
+        "ok": false,
+        "detail": "错误: Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
+        "timestamp": "2026-08-19T05:59:26.149Z"
+      }
+    ]
+  },
+  "consoleErrors": [
+    {
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "ts": "2026-08-19T05:56:09.112Z"
+    }
+  ],
+  "consoleWarnings": [],
+  "summary": {
+    "passed": 33,
+    "failed": 1,
+    "warnings": 0,
+    "totalPassed": 33,
+    "totalFailed": 1,
+    "passRate": "97.1%"
+  }
+}

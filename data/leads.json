@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ld_mt062me4briaw",
+    "email": "qa-toast-final-778899@test.com",
+    "plan": "free",
+    "source": "final_cta",
+    "createdAt": "2026-08-19T14:08:17.884Z",
+    "updatedAt": "2026-08-19T14:08:17.884Z"
+  },
+  {
+    "id": "ld_mt05z7bln3rws",
+    "email": "qa-final-test@test.com",
+    "plan": "free",
+    "source": "verify",
+    "createdAt": "2026-08-19T14:05:38.383Z",
+    "updatedAt": "2026-08-19T14:05:38.383Z"
+  },
+  {
+    "id": "ld_mrqf5zpksjuw1",
+    "email": "qa-apimock@test.com",
+    "plan": "free",
+    "source": "final_cta",
+    "createdAt": "2026-07-18T13:45:27.560Z",
+    "updatedAt": "2026-07-18T13:45:27.560Z"
+  },
+  {
+    "id": "ld_mrqb0md6cevor",
+    "email": "qa-agentredteam@test.com",
+    "plan": "free",
+    "source": "final_cta",
+    "createdAt": "2026-07-18T11:49:18.522Z",
+    "updatedAt": "2026-07-18T12:07:00.254Z"
+  }
+]

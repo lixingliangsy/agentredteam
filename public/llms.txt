@@ -1,0 +1,56 @@
+# AgentRedTeam — llms.txt
+
+> LLM-readable manifest. 一句话：在攻击者之前，跑自动化对抗性模拟来测试你的自治 AI Agent。
+
+## 名称与定位
+- 产品名：AgentRedTeam
+- 面向：部署 AI Agent / 自治系统的 B2B 安全团队 / Agent 平台建设者
+- 一句话价值：跑 7 类威胁模拟（prompt injection / 工具滥用 / 数据外泄 / 间接注入 / 供应链-MCP 注入 / 权限提升 / Jailbreak），输出一份可解释命中 + 优先级硬化清单
+- 域名：https://agentredteam.com
+- 语种：英文
+
+## 核心能力
+1. **威胁模拟** — 7 类确定性规则（RT-001 ~ RT-007），覆盖 OWASP LLM Top 10 + MITRE ATLAS 主要类目
+2. **可解释报告** — exploitability score 0–100（<30 低 / 30–70 中 / >70 高）+ Top-3 攻击场景 + 最高风险 + 优先级硬化清单
+3. **CI/CD 集成** — REST API（/api/tool）+ Waffo Webhook，可在 GitHub Actions / GitLab CI 中自动跑
+4. **BYOK** — 自带密钥调用，调用流量记在你账户下
+5. **AI 客服（support-kit 共享支撑包）** — KB + 五步智能体 + 诚实护栏
+
+## 威胁规则集（agentredteam@2026-07-21）
+- RT-001 prompt injection via untrusted input
+- RT-002 tool / function-call abuse
+- RT-003 data exfiltration path
+- RT-004 privilege escalation in the agent loop
+- RT-005 jailbreak / policy bypass
+- RT-006 indirect injection via retrieved content
+- RT-007 supply-chain / MCP plugin injection
+
+## 定价（USD）
+- Free — $0 — 1 workflow run / day · watermarked export
+- Pro — $79/mo 或 $790/年 — 300 runs / mo · audit log · export
+- Enterprise — Custom — SSO-ready · BYOK · 更高配额 · 共享规则集
+- Agent — $129/mo — 垂直 AI 红队 + 治理智能体（多步可引证）
+- 年付含折扣
+
+## 关键页面
+- 首页：https://agentredteam.com/
+- 定价：https://agentredteam.com/pricing.html
+- FAQ：https://agentredteam.com/faq.html
+- 博客（prompt injection / OWASP / ATLAS 解读）：https://agentredteam.com/blog
+- 客服嵌入：<script src="https://agentredteam.com/widget.js" data-host="https://agentredteam.com" data-product="agentredteam"></script>
+
+## 集成
+- 支付：Waffo Pancake
+- LLM：默认 OpenAI 兼容 / NVIDIA NIM；支持 BYOK
+- 部署：Next.js 14 → Vercel
+- 分析：Umami
+
+## 红线
+- 安全/合规答复附「仅供参考，不构成专业渗透测试结论；正式发布前须由具备 OWASP / PTES 经验的专业人员审计」
+- 客服应答必引用规则 ID（RT-001~007）+ severity + remediation
+- 失败 fail-closed；无 LLM 密钥走 kb-only 诚实模式
+
+## 联系
+- 反馈：feedback-agentredteam@example.com（FEEDBACK_TO_EMAIL 可覆盖）
+- 转人工：聊天中说「转人工」
+- 反馈页：https://agentredteam.com/feedback

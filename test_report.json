@@ -1,0 +1,85 @@
+{
+  "test2_empty_form": {
+    "button_found": true,
+    "api_calls_made": 1,
+    "result_text_preview": "AGENT RED-TEAM REPORT · run f5db2545-1cd0-4091-91b2-432cbaaaceac\nAgent: (not provided)\nCapabilities: ? · Focus: All\nRuleset: agentredteam@2026-07-21\n\n=== Rule-based findings (OWASP-aligned agent threa",
+    "has_client_side_validation": false,
+    "notes": "BUG: Empty form triggered API call without client-side validation"
+  },
+  "test3_invalid_email": {
+    "email_entered": "notanemail",
+    "browser_validation_before": {
+      "valid": false,
+      "typeMismatch": true,
+      "valueMissing": false,
+      "patternMismatch": false
+    },
+    "browser_validation_after": {
+      "valid": false,
+      "typeMismatch": true,
+      "valueMissing": false
+    },
+    "validation_message": "",
+    "validation_triggered": true,
+    "notes": "Good: Validation error displayed for invalid email"
+  },
+  "test4_empty_result": {
+    "result_is_empty": false,
+    "copy_button_disabled": false,
+    "copy_button_has_visual_state": false,
+    "copy_feedback_when_empty": "Copied",
+    "helpful_button_disabled": false,
+    "export_links_found": 2,
+    "notes": "OK or acceptable behavior"
+  },
+  "test5_mode_toggle": {
+    "initial_demo": true,
+    "initial_agent": false,
+    "toggle_results": [
+      {
+        "type": "demo",
+        "iter": 0,
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "demo",
+        "iter": 1,
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "demo",
+        "iter": 2,
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "agent",
+        "iter": 0,
+        "before": false,
+        "after": true
+      },
+      {
+        "type": "agent",
+        "iter": 1,
+        "before": true,
+        "after": false
+      },
+      {
+        "type": "agent",
+        "iter": 2,
+        "before": false,
+        "after": true
+      }
+    ],
+    "final_state": {
+      "demo": false,
+      "agent": true
+    },
+    "state_consistent": true,
+    "toggle_logic_works": true,
+    "notes": "Good: Checkbox states stayed consistent after multiple toggles"
+  },
+  "screenshot_path": "agentredteam_error_states.png"
+}
