@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://agentredteam.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://agentredteam.com/pricing.html</loc><priority>0.8</priority></url>
-  <url><loc>https://agentredteam.com/faq.html</loc><priority>0.6</priority></url>
+  <url><loc>https://agentredteam.lxsaihub.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://agentredteam.lxsaihub.com/blog</loc><priority>0.7</priority></url>
+  <url><loc>https://agentredteam.lxsaihub.com/llms.txt</loc><priority>0.4</priority></url>
+  <url><loc>https://agentredteam.lxsaihub.com/blog/ai-agent-red-teaming-owasp-llm01-2026.html</loc><priority>0.6</priority></url>
+  <url><loc>https://agentredteam.lxsaihub.com/blog/tool-abuse-tests-for-llm-agents-2026.html</loc><priority>0.6</priority></url>
 </urlset>

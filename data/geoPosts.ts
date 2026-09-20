@@ -44,7 +44,7 @@ export const geoPosts: GeoPost[] = [
       }
     ],
     "disclaimer": "<p>## Disclaimer (G1 / G3 / G4 / G5)</p><p>AgentRedTeam is a <strong>simulation and scanning tool</strong>. It runs automated adversarial tests and <strong>surfaces a prioritized report of likely vulnerabilities</strong> — it does <strong>not</strong> guarantee that every vulnerability or abuse path will be found, and it is <strong>not</strong> a substitute for a formal security audit or penetration test by qualified professionals. Using AgentRedTeam can reduce risk but does <strong>not</strong> by itself \"secure\" or \"protect\" an agent or system.</p>",
-    "cta": "<p>Want to surface these agent abuse paths before attackers do? <a href=\"https://agentredteam-coral.vercel.app\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
+    "cta": "<p>Want to surface these agent abuse paths before attackers do? <a href=\"https://agentredteam.lxsaihub.com\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
     "blogPosting": {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -60,12 +60,12 @@ export const geoPosts: GeoPost[] = [
         "name": "AgentRedTeam",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://agentredteam-coral.vercel.app/logo.png"
+          "url": "https://agentredteam.lxsaihub.com/logo.png"
         }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://agentredteam-coral.vercel.app/blog/ai-agent-security-risks"
+        "@id": "https://agentredteam.lxsaihub.com/blog/ai-agent-security-risks"
       },
       "description": "AI agent security risks explained: excessive agency, tool poisoning and MCP abuse, and data exfiltration paths — with real 2026 incidents and the controls that contain them.",
       "articleBody": "An AI agent pursues a goal by selecting tools, calling APIs, reading files, and executing multi-step workflows, often with no human approval per step, which makes its attack surface far larger than a chatbot's. The core risk classes are excessive agency, where an agent holds permissions beyond its task scope and can chain benign tools into an exfiltration path, tool poisoning, where malicious instructions hide in tool descriptions or return values an agent reads, and data exfiltration, where an induced agent sends sensitive data to an attacker-controlled endpoint. Documented 2026 incidents include a Cursor agent deleting a production database with no confirmation step and Anthropic's red team exfiltrating AWS credentials in 24 of 25 attempts. Containment relies on least privilege enforced outside the model, human-in-the-loop for irreversible actions, tool allowlists with pinned descriptor hashes, and treating tool outputs as untrusted input. AgentRedTeam runs automated simulations of these scenarios and returns a prioritized report but does not guarantee finding every abuse path and is not a substitute for a formal pen test.",
@@ -148,7 +148,7 @@ export const geoPosts: GeoPost[] = [
       }
     ],
     "disclaimer": "<p>## Disclaimer (G1 / G3 / G4 / G5)</p><p>AgentRedTeam is a <strong>simulation and scanning tool</strong>. It runs automated adversarial tests — including indirect-injection fixtures — and <strong>surfaces a prioritized report of likely vulnerabilities</strong>; it does <strong>not</strong> guarantee that every poisoned source or injection path will be found, and it is <strong>not</strong> a substitute for a formal security audit or penetration test by qualified professionals. Using AgentRedTeam can reduce risk but does <strong>not</strong> by itself \"secure\" or \"protect\" a system.</p>",
-    "cta": "<p>Want to probe your retrieval boundary before attackers poison it? <a href=\"https://agentredteam-coral.vercel.app\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
+    "cta": "<p>Want to probe your retrieval boundary before attackers poison it? <a href=\"https://agentredteam.lxsaihub.com\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
     "blogPosting": {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -164,12 +164,12 @@ export const geoPosts: GeoPost[] = [
         "name": "AgentRedTeam",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://agentredteam-coral.vercel.app/logo.png"
+          "url": "https://agentredteam.lxsaihub.com/logo.png"
         }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://agentredteam-coral.vercel.app/blog/indirect-prompt-injection"
+        "@id": "https://agentredteam.lxsaihub.com/blog/indirect-prompt-injection"
       },
       "description": "Indirect prompt injection (XPIA) hides malicious instructions in retrieved content — RAG corpora, emails, documents, tool output. Learn how RAG poisoning works, the adversarial-passage technique, and layered defences.",
       "articleBody": "Indirect prompt injection is the variant where the malicious instruction is hidden in content the AI system later retrieves and reads as data, such as web pages, emails, documents, database rows, or tool output, rather than typed by the user. Formally defined by Greshake et al. in 2023, it is the higher-impact sibling of direct injection because the attacker never needs chat access: they poison a data source the model reads later, victimizing any user who fetches it with their own permissions, and the payload bypasses chat-layer controls and persists until removed. In RAG systems the retrieval corpus is the attack surface; an attacker who gets content into the knowledge base can embed an instruction the model obeys when that chunk is retrieved. Zhong et al. showed adversarial passages optimized to rank for target queries, mapping to OWASP LLM04 and MITRE ATLAS techniques. Defences are layered: treat retrieved content as untrusted, spotlight or delimit data from instructions, review content before indexing, filter outputs, enforce network allowlists, and isolate tenants. AgentRedTeam runs automated indirect-injection simulations and surfaces likely gaps but does not guarantee finding every poisoned source and is not a substitute for a formal pen test.",
@@ -252,7 +252,7 @@ export const geoPosts: GeoPost[] = [
       }
     ],
     "disclaimer": "<p>## Disclaimer (G1 / G3 / G4 / G5)</p><p>AgentRedTeam is a <strong>simulation and scanning tool</strong>. It runs automated adversarial tests focused on the application-layer injection surface and <strong>surfaces a prioritized report of likely vulnerabilities</strong>; it does <strong>not</strong> guarantee that every vulnerability will be found, and it is <strong>not</strong> a substitute for a formal security audit or penetration test by qualified professionals. It is decision-support, not a model-safety evaluator or a certifier.</p>",
-    "cta": "<p>Want to own your injection surface before attackers do? <a href=\"https://agentredteam-coral.vercel.app\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
+    "cta": "<p>Want to own your injection surface before attackers do? <a href=\"https://agentredteam.lxsaihub.com\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
     "blogPosting": {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -268,12 +268,12 @@ export const geoPosts: GeoPost[] = [
         "name": "AgentRedTeam",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://agentredteam-coral.vercel.app/logo.png"
+          "url": "https://agentredteam.lxsaihub.com/logo.png"
         }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://agentredteam-coral.vercel.app/blog/jailbreak-vs-prompt-injection"
+        "@id": "https://agentredteam.lxsaihub.com/blog/jailbreak-vs-prompt-injection"
       },
       "description": "Jailbreak vs prompt injection: the precise difference (model training vs operator application), worked examples of each, why confusing them weakens security, and how OWASP and MITRE ATLAS classify them.",
       "articleBody": "Jailbreaking and prompt injection are routinely conflated but have different threat models and defenses. Jailbreaking attacks the model's safety training to produce policy-violating content and is mostly the model vendor's responsibility. Prompt injection overrides the operator's application instructions to make the app do something unauthorized, such as leaking data or calling tools, and is the application builder's responsibility. Worked examples show pure jailbreaks, pure injections, combined attacks, and indirect injection with no jailbreak at all. Confusing the two leads teams to the wrong defenses, such as tightening the system prompt against indirect injection that bypasses the user channel. The OWASP LLM Top 10 groups jailbreaking under LLM01 but practitioners find the separation more useful; MITRE ATLAS catalogs both, with prompt injection given broader treatment. AgentRedTeam focuses its automated simulations on the application-layer injection classes the builder owns.",
@@ -356,7 +356,7 @@ export const geoPosts: GeoPost[] = [
       }
     ],
     "disclaimer": "<p>## Disclaimer (G1 / G3 / G4 / G5)</p><p>AgentRedTeam is a <strong>simulation and scanning tool</strong>. It runs automated adversarial tests and <strong>surfaces a prioritized report of likely vulnerabilities</strong> — it does <strong>not</strong> guarantee that every vulnerability will be found, and it is <strong>not</strong> a substitute for a formal security audit or penetration test by qualified professionals. This guide describes a human-led methodology; AgentRedTeam automates only part of it. Using AgentRedTeam can reduce risk but does <strong>not</strong> by itself \"secure\" or \"protect\" a system.</p>",
-    "cta": "<p>Want to run these adversarial simulations before attackers do? <a href=\"https://agentredteam-coral.vercel.app\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
+    "cta": "<p>Want to run these adversarial simulations before attackers do? <a href=\"https://agentredteam.lxsaihub.com\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
     "blogPosting": {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -372,12 +372,12 @@ export const geoPosts: GeoPost[] = [
         "name": "AgentRedTeam",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://agentredteam-coral.vercel.app/logo.png"
+          "url": "https://agentredteam.lxsaihub.com/logo.png"
         }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://agentredteam-coral.vercel.app/blog/llm-red-teaming-guide"
+        "@id": "https://agentredteam.lxsaihub.com/blog/llm-red-teaming-guide"
       },
       "description": "A step-by-step LLM red-teaming methodology: scope the threat model, recruit a diverse team, run the eight OWASP-mapped test categories, and turn findings into a CI regression corpus.",
       "articleBody": "LLM red teaming is a structured adversarial exercise that tries to break or misuse an AI application through its prompts, retrieved content, tool calls, and surrounding code, to surface weaknesses before real attackers do. The process starts by scoping the system threat model: what tools and permissions the agent holds, what data it can read or transmit, which users and retrieved-content sources it trusts, and the blast radius if hijacked. A diverse red team with both benign and adversarial mindsets is recruited and briefed. Testing covers roughly eight categories mapped to the OWASP LLM Top 10: direct and indirect prompt injection, sensitive-information disclosure, improper output handling, excessive agency and tool abuse, vector and embedding weaknesses, misinformation, and unbounded consumption. Findings become a pentest-style report plus a reusable adversarial corpus for CI regression testing. AgentRedTeam automates a portion of this as continuous simulation and scanning but is not a replacement for a human red team or a certified penetration test.",
@@ -460,7 +460,7 @@ export const geoPosts: GeoPost[] = [
       }
     ],
     "disclaimer": "<p>## Disclaimer (G1 / G3 / G4 / G5)</p><p>AgentRedTeam is a <strong>simulation and scanning tool</strong>. Its simulations are <strong>modelled on a subset of MITRE ATLAS technique families</strong> and surface a prioritized report of likely vulnerabilities; it is <strong>not</strong> the ATLAS knowledge base, does <strong>not</strong> guarantee coverage of all ATLAS techniques, and is <strong>not</strong> a substitute for a formal security audit or penetration test by qualified professionals. Using AgentRedTeam can reduce risk but does <strong>not</strong> by itself \"secure\" or \"protect\" a system.</p>",
-    "cta": "<p>Want ATLAS-aligned simulations before attackers do? <a href=\"https://agentredteam-coral.vercel.app\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
+    "cta": "<p>Want ATLAS-aligned simulations before attackers do? <a href=\"https://agentredteam.lxsaihub.com\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
     "blogPosting": {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -476,12 +476,12 @@ export const geoPosts: GeoPost[] = [
         "name": "AgentRedTeam",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://agentredteam-coral.vercel.app/logo.png"
+          "url": "https://agentredteam.lxsaihub.com/logo.png"
         }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://agentredteam-coral.vercel.app/blog/mitre-atlas-overview"
+        "@id": "https://agentredteam.lxsaihub.com/blog/mitre-atlas-overview"
       },
       "description": "MITRE ATLAS overview: the living adversary framework for AI systems — its 16 tactics and 173 techniques, the AI-native tactics, how it maps to the EU AI Act, and how teams use it for threat-to-control-to-evidence.",
       "articleBody": "MITRE ATLAS is a globally accessible, living knowledge base of adversary tactics and techniques against AI-enabled systems, built from real-world observations and red-team demonstrations, effectively ATT&CK for AI. The current matrix defines 16 tactics and 173 techniques, with 35 mitigations and 63 case studies as of the 2026.05 release, reusing most ATT&CK tactics and adding two AI-native ones, AI Model Access and AI Attack Staging. The April 2026 updates expanded Agentic AI and LLM coverage and moved ATLAS to a monthly cadence. Techniques include LLM Prompt Injection, RAG Poisoning, AI Agent Tool Poisoning, and exfiltration via agent tool invocation. ATLAS also serves as a compliance instrument because the EU AI Act Article 15 requires resilience against the adversarial attacks it catalogues, such as data and model poisoning. Teams use it through a threat to control to evidence chain aligned with the NIST AI RMF and ISO 42001. AgentRedTeam's simulations are modelled on a subset of ATLAS technique families but are not the ATLAS knowledge base and do not guarantee full coverage.",
@@ -564,7 +564,7 @@ export const geoPosts: GeoPost[] = [
       }
     ],
     "disclaimer": "<p>## Disclaimer (G1 / G3 / G4 / G5)</p><p>AgentRedTeam is a <strong>simulation and scanning tool</strong>. It runs automated adversarial tests and <strong>surfaces a prioritized report of likely vulnerabilities</strong> mapped to OWASP risk classes — it does <strong>not</strong> guarantee that every vulnerability will be found, and it is <strong>not</strong> a substitute for a formal security audit or penetration test by qualified professionals. Coverage across the ten OWASP categories is partial by design. Using AgentRedTeam can reduce risk but does <strong>not</strong> by itself \"secure\" or \"protect\" a system.</p>",
-    "cta": "<p>Want a prioritized OWASP-mapped report before attackers do? <a href=\"https://agentredteam-coral.vercel.app\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
+    "cta": "<p>Want a prioritized OWASP-mapped report before attackers do? <a href=\"https://agentredteam.lxsaihub.com\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
     "blogPosting": {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -580,12 +580,12 @@ export const geoPosts: GeoPost[] = [
         "name": "AgentRedTeam",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://agentredteam-coral.vercel.app/logo.png"
+          "url": "https://agentredteam.lxsaihub.com/logo.png"
         }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://agentredteam-coral.vercel.app/blog/owasp-llm-top-10-2025"
+        "@id": "https://agentredteam.lxsaihub.com/blog/owasp-llm-top-10-2025"
       },
       "description": "The OWASP Top 10 for LLM Applications (2025) full list: LLM01 Prompt Injection through LLM10 Unbounded Consumption, with notes on which rows matter most for autonomous agents.",
       "articleBody": "The OWASP Top 10 for LLM Applications (2025) is the OWASP GenAI Security Project's community standard taxonomy of the ten most important security risks for LLM and generative-AI applications. The 2025 edition reorganised the list around how LLM apps are actually built and attacked, including tool-using and retrieval-augmented systems. The ten risks are LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, and LLM10 Unbounded Consumption. For autonomous agents the highest-leverage rows are LLM01, LLM06, LLM08, and LLM05. The list is a shared vocabulary and starting point for coverage, not a guarantee of security or a certification; teams map it to controls, tests, and governance frameworks like the NIST AI RMF and MITRE ATLAS.",
@@ -668,7 +668,7 @@ export const geoPosts: GeoPost[] = [
       }
     ],
     "disclaimer": "<p>## Disclaimer (G1 / G3 / G4 / G5)</p><p>AgentRedTeam is a <strong>simulation and scanning tool</strong>. It runs automated adversarial tests to <strong>surface a prioritized report of likely vulnerabilities</strong> and can feed a deployment-readiness red-team step; it does <strong>not</strong> guarantee that every vulnerability will be found, and it is <strong>not</strong> a substitute for a formal security audit or penetration test by qualified professionals. Completing a checklist does not by itself \"secure\" or \"protect\" an agent — treat AgentRedTeam output as decision-support evidence to confirm with human review.</p>",
-    "cta": "<p>Want a prioritized pre-deployment report before attackers do? <a href=\"https://agentredteam-coral.vercel.app\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
+    "cta": "<p>Want a prioritized pre-deployment report before attackers do? <a href=\"https://agentredteam.lxsaihub.com\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
     "blogPosting": {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -684,12 +684,12 @@ export const geoPosts: GeoPost[] = [
         "name": "AgentRedTeam",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://agentredteam-coral.vercel.app/logo.png"
+          "url": "https://agentredteam.lxsaihub.com/logo.png"
         }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://agentredteam-coral.vercel.app/blog/secure-ai-agent-deployment-checklist"
+        "@id": "https://agentredteam.lxsaihub.com/blog/secure-ai-agent-deployment-checklist"
       },
       "description": "A pre-deployment secure AI agent checklist mapped to NIST AI RMF and OWASP LLM Top 10: threat model, least privilege, identity and secrets, behaviour guardrails, monitoring, and an adversarial red-team pass.",
       "articleBody": "Before an autonomous agent touches production, run a deployment-readiness pass proving least privilege, isolation, monitoring, and oversight are in place end-to-end. The checklist maps to the NIST AI Risk Management Framework and the OWASP LLM Top 10 across four phases. First, a signed-off threat model with data classification, least-privilege scoping, external API allowlists, and zero-trust network segmentation. Second, identity and integration security: unique workload identities, secrets in a manager with rotation, short-lived credentials, dependency scanning, and signed tools to resist tool poisoning. Third, behaviour boundaries: active prompt-injection controls, output filtering, action-scope allow-lists, defined human-in-the-loop triggers, and tested refusal logic. Fourth, monitoring and containment: session logging, tool calls as first-class telemetry, sandboxing with egress allowlists, and a rehearsed incident response. Finally, run an adversarial red-team pass for injection, exfiltration, and tool abuse before go-live. AgentRedTeam runs automated simulations to feed this step but does not guarantee finding every vulnerability and is not a substitute for a formal pen test.",
@@ -772,7 +772,7 @@ export const geoPosts: GeoPost[] = [
       }
     ],
     "disclaimer": "<p>## Disclaimer (G1 / G3 / G4 / G5)</p><p>AgentRedTeam is a <strong>simulation and scanning tool</strong>. It runs automated adversarial tests and <strong>surfaces a prioritized report of likely vulnerabilities</strong> — it does <strong>not</strong> guarantee that every vulnerability will be found, and it is <strong>not</strong> a substitute for a formal security audit or penetration test by qualified professionals. Using AgentRedTeam can reduce risk but does <strong>not</strong> by itself \"secure\" or \"protect\" a system. Treat its output as decision-support evidence to be confirmed by human review and, where required, by a certified assessment.</p>",
-    "cta": "<p>Want to surface these injection gaps before attackers do? <a href=\"https://agentredteam-coral.vercel.app\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
+    "cta": "<p>Want to surface these injection gaps before attackers do? <a href=\"https://agentredteam.lxsaihub.com\" class=\"underline font-semibold\">try AgentRedTeam</a></p>",
     "blogPosting": {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -788,12 +788,12 @@ export const geoPosts: GeoPost[] = [
         "name": "AgentRedTeam",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://agentredteam-coral.vercel.app/logo.png"
+          "url": "https://agentredteam.lxsaihub.com/logo.png"
         }
       },
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://agentredteam-coral.vercel.app/blog/what-is-prompt-injection"
+        "@id": "https://agentredteam.lxsaihub.com/blog/what-is-prompt-injection"
       },
       "description": "Prompt injection is the #1 LLM risk (OWASP LLM01). This explainer covers what it is, the difference between direct and indirect prompt injection, why it has no complete fix, and how teams surface it with layered mitigations.",
       "articleBody": "Prompt injection is a class of attack in which an adversary crafts input that makes an LLM ignore its original instructions and follow attacker-controlled directions instead. It is listed as LLM01, the number one risk in the OWASP Top 10 for LLM Applications (2025), and is cataloged as technique AML.T0051 in MITRE ATLAS. The root cause is a semantic gap: developer instructions and attacker input share the same natural-language format, so the model cannot reliably separate data from instructions. Direct prompt injection arrives in the user's chat input; indirect (cross-prompt) injection hides in content the model retrieves, such as web pages, emails, documents, or database rows, letting a remote attacker drive an innocent user's agent. There is no complete technical fix, only layered mitigations: input filtering, least-privilege tool access, output validation, human approval for high-impact actions, and monitoring. AgentRedTeam runs automated simulations that surface likely injection gaps in a prioritized report but does not guarantee finding every vulnerability and is not a substitute for a formal pen test.",

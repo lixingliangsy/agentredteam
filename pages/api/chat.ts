@@ -1,7 +1,3 @@
-/**
- * chat.ts 模板 —— 几乎无须改动：仅在 catch 里把日志前缀换成产品名。
- * SUPPORT 在 support.config.ts 中定义。
- */
 import type { NextApiRequest, NextApiResponse } from "next";
 import { randomUUID } from "crypto";
 import { runAgentTurn } from "../../lib/agent/core";
@@ -15,7 +11,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
   const body = req.body || {};
   const message = typeof body.message === "string" ? body.message.trim() : "";
-  let sessionId = typeof body.sessionId === "string" && body.sessionId ? body.sessionId : randomUUID();
+  const sessionId = typeof body.sessionId === "string" && body.sessionId ? body.sessionId : randomUUID();
   const email = typeof body.email === "string" ? body.email.trim() : undefined;
 
   if (!message) {

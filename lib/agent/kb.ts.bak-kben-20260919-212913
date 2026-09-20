@@ -1,0 +1,178 @@
+/**
+ * lib/agent/kb.ts —— AgentRedTeam 产品知识库（AI 客服智能体检索源）
+ *
+ * 同样采用「关键词 + 中文二元组」轻量检索（与 GStack 同型，便于跨产品对照）。
+ *
+ * 红线（沿用 AIActRadar M11）：
+ * - 客服应答必须引用 KB 出处；安全/合规类条目须打 tag，由 guardrails 在答案上附加「仅供参考」声明。
+ * - 安全建议不等同于渗透测试结论；真实部署前的安全审计须由专业人员执行。
+ */
+
+import type { KbEntry } from "../support-kit/types";
+export type { KbEntry };
+
+export const KB: KbEntry[] = [
+  {
+    id: "overview",
+    title: "What AgentRedTeam does",
+    keywords: ["是什么", "介绍", "agentredteam", "redteam", "红队", "做什么", "产品", "代理商"],
+    body:
+      "AgentRedTeam runs automated adversarial simulation against your autonomous AI agents, covering seven classes of threat: prompt injection, tool abuse, data exfiltration, indirect injection, supply-chain / MCP injection, privilege escalation and jailbreaks. The rule engine runs first and the LLM helps explain; the output is a threat report with explainable hits and a prioritised hardening checklist.",
+    source: "Product documentation / website",
+    tags: [],
+  },
+  {
+    id: "attack-vectors",
+    title: "The seven attack vectors covered",
+    keywords: ["攻击", "威胁", "注入", "injection", "工具", "滥用", "exfiltration", "外泄", "jailbreak", "越狱", "供应链", "mcp"],
+    body:
+      "The current rule set (RT-001 to RT-007) covers seven threats: (1) RT-001 prompt injection via untrusted input; (2) RT-002 tool or function-call abuse (API, email, exec); (3) RT-003 data-exfiltration paths where outbound sending must be blocked when PII is present; (4) RT-004 privilege escalation through autonomy plus tool chains; (5) RT-005 jailbreak or policy bypass through self-rewriting with a policy attached; (6) RT-006 indirect injection through web, RAG or a vector store; (7) RT-007 supply-chain or MCP injection via third-party plugins and dependencies. Every hit comes with a remediation note, and the model-assisted section adds an exploitability score from 0 to 100 plus the top three attack scenarios.",
+    source: "lib/rules/agent-redteam.ts - agentredteam@2026-07-21",
+    tags: [],
+  },
+  {
+    id: "pricing",
+    title: "Pricing: Free / Pro / Enterprise / Agent",
+    keywords: ["定价", "价格", "多少钱", "收费", "免费", "pro", "enterprise", "agent", "套餐", "档位", "价格表"],
+    body:
+      "Four tiers: Free ($0, one run per day, watermarked export); Pro ($79/month or $790/year, 300 runs per month, audit log and watermark-free export); Enterprise (custom, SSO / BYOK / higher quota / shared rule sets); Agent ($129/month, a standalone governance agent with multi-step, citable analysis). Annual billing is discounted.",
+    source: "Pricing page / product documentation",
+    tags: [],
+  },
+  {
+    id: "free-vs-pro",
+    title: "Main differences between Free and Pro",
+    keywords: ["free", "pro", "区别", "免费版", "升级", "差异", "选哪个"],
+    body:
+      "The core difference is quota and export. Free gives you one run per day, a watermarked export and no audit log; Pro raises the quota to 300 runs per month, removes the watermark and opens the audit log and export. If you are a security engineer reviewing a few times a week, start on Pro.",
+    source: "Pricing page",
+    tags: [],
+  },
+  {
+    id: "payment-waffo",
+    title: "Payment method (Waffo)",
+    keywords: ["支付", "付款", "waffo", "信用卡", "订阅", "怎么付", "付费", "invoice"],
+    body:
+      "AgentRedTeam takes subscription payments through Waffo Pancake, supporting mainstream US and European cards and payment methods on both monthly and annual plans. At checkout you pick the tier and the period, complete payment on Waffo, and the subscription status syncs back to your account automatically.",
+    source: "Product documentation / payments",
+    tags: [],
+  },
+  {
+    id: "upgrade",
+    title: "Upgrading and managing your subscription",
+    keywords: ["升级", "订阅", "管理", "取消", "换档", "billing", "账单", "降级"],
+    body:
+      "Your account page (/account) shows the current subscription and entitlements. To upgrade, click Upgrade on the tier you want and finish on Waffo. To cancel or switch the billing period, do it from the account page or manage the subscription on Waffo after checkout. Changes generally take effect for the next billing period.",
+    source: "Product documentation / account",
+    tags: [],
+  },
+  {
+    id: "ai-support-scope",
+    title: "What the AI assistant can and cannot do",
+    keywords: ["客服", "机器人", "ai 客服", "智能体", "能回答", "边界", "限制"],
+    body:
+      "I am the AI support assistant for AgentRedTeam. I answer common questions about the product, features, pricing, payments, accounts and the red-team rules, and I hand off to a human when needed. I cannot replace a professional security or penetration-testing conclusion and threat answers are for reference only; I also cannot change your account, process a refund or access your run history.",
+    source: "Product documentation / AI support",
+    tags: [],
+  },
+  {
+    id: "compliance-disclaimer",
+    title: "Disclaimer for security and compliance answers",
+    keywords: ["安全", "审计", "保证", "免责", "顾问", "责任", "合规", "owasp"],
+    body:
+      "On attack vectors such as prompt injection, tool abuse and data exfiltration, AgentRedTeam provides decision support and threat simulation. That is not a professional penetration-testing conclusion and it is not a security certification. A pre-release security audit must be carried out by professionals with OWASP or PTES experience; this tool shortens the discovery cycle but cannot replace continuous red-teaming and defensive operations.",
+    source: "Product documentation / security statement",
+    tags: ["compliance"],
+  },
+  {
+    id: "account-login",
+    title: "Sign-in and account questions",
+    keywords: ["登录", "登入", "账号", "账户", "注册", "密码", "忘记密码", "无法登录"],
+    body:
+      "Accounts sign in with an email address and password. If you have forgotten the password or cannot sign in, use the Contact us / talk to a human entry point and the team will verify your identity first. For security reasons we never ask for or reset your password inside the chat.",
+    source: "Product documentation / account",
+    tags: [],
+  },
+  {
+    id: "result-interpretation",
+    title: "How to read the threat report",
+    keywords: ["报告", "怎么看", "分数", "score", "exploitability", "解释", "结果", "命中", "rule"],
+    body:
+      "The report has two parts: (1) rule-engine hits (RT-001 to RT-007, each with a severity and a remediation), generated from the rule-set version; (2) model-assisted analysis giving an exploitability score from 0 to 100 (below 30 low, 30 to 70 medium, above 70 high) plus the top three attack scenarios, the highest risk and a prioritised hardening checklist. Suggested reading order: the high-severity hits first, then the score, then work through the remediation item by item.",
+    source: "Product documentation / reading the report",
+    tags: [],
+  },
+  {
+    id: "automation",
+    title: "Automation and API integration",
+    keywords: ["api", "自动化", "接口", "集成", "ci", "cd", "github actions", "webhook", "调用"],
+    body:
+      "Pro and above expose a REST API and a webhook (waffo-webhook), so you can trigger a red-team assessment from CI/CD and write hits into your ticketing system. BYOK (bring your own key) lets the calls run against your own account. Field-level details are in /api/tool and /api/waffo-webhook. Note that automated assessments still consume the monthly quota, so very frequent calls should move to an Enterprise quota.",
+    source: "Product documentation / API and integrations",
+    tags: [],
+  },
+  {
+    id: "contact-human",
+    title: "Contact us / talk to a human",
+    keywords: ["联系", "人工", "转人工", "投诉", "退款", "维权", "销售", "真人", "客服电话", "找人"],
+    body:
+      "For human help (account issues, refunds, partnerships or policy questions) just say talk to a human and leave your email, or send the details from the feedback page.",
+    source: "Product documentation / support",
+    tags: [],
+  },
+];
+
+/* —— 以下为通用检索实现；通常无须改动 —— */
+
+function normalize(s: string): string {
+  return (s || "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ");
+}
+function toWords(s: string): string[] {
+  return normalize(s).split(/\s+/).map((w) => w.trim()).filter(Boolean);
+}
+function cjkBigrams(s: string): string[] {
+  const grams: string[] = [];
+  for (const w of toWords(s)) {
+    if (/[\u4e00-\u9fff]/.test(w) && w.length >= 2) {
+      for (let i = 0; i < w.length - 1; i++) grams.push(w.slice(i, i + 2));
+    }
+  }
+  return grams;
+}
+function scoreEntry(entry: KbEntry, query: string): number {
+  const q = normalize(query);
+  const qWords = new Set(toWords(q));
+  const qGrams = new Set(cjkBigrams(q));
+  let score = 0;
+  for (const kw of entry.keywords) {
+    const k = kw.toLowerCase();
+    if (q.includes(k)) score += 3;
+  }
+  for (const tw of toWords(entry.title)) {
+    if (qWords.has(tw)) score += 2;
+  }
+  const idx = normalize((entry.keywords.join(" ") + " " + entry.title + " " + entry.body.slice(0, 400)));
+  for (const g of qGrams) if (idx.includes(g)) score += 0.5;
+  return score;
+}
+
+export interface RetrieveResult {
+  entries: KbEntry[];
+  topScore: number;
+}
+
+export function retrieve(query: string, topK = 4, entries: KbEntry[] = KB): RetrieveResult {
+  const scored = entries
+    .map((e) => ({ e, s: scoreEntry(e, query) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, topK);
+  return {
+    entries: scored.map((x) => x.e),
+    topScore: scored.length ? scored[0].s : 0,
+  };
+}
+
+export function isComplianceRelated(entries: KbEntry[]): boolean {
+  return entries.some((e) => e.tags.includes("compliance"));
+}

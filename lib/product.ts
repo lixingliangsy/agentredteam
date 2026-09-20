@@ -22,7 +22,7 @@ export const PRODUCT = {
   suiteProductId: "PROD_5A2KqqIepRFLXRUhWzGMbX",
   suitePriceMonthly: 199,
 
-  checkoutUrl: "https://pancake.waffo.ai/store/lixingliang-ai-tools-6cilbw8v/checkout/cs_adc6780f-b929-b337-2e0a-9b0d283fcd03?utm_campaign=r11_launch&utm_content=agentredteam&utm_source=x&utm_medium=organic",
+  checkoutUrl: "/api/checkout",
   pipelineId: "agentredteam-redteam-v1",
   rulesetId: "agentredteam@2026-07-19",
   rulesetVersion: "agentredteam@2026-07-19",
@@ -31,6 +31,15 @@ export const PRODUCT = {
   toolTitle: "AI Agent Red Team",
   resultLabel: "Threat Report",
   ctaLabel: "Run Test",
+  definitionLead: "AgentRedTeam red-teams AI agents for prompt injection, tool abuse, and unsafe outputs using rule-based probes plus optional model-assisted narratives — decision-support only.",
+  geoFaq: [
+    { q: "What attacks does it probe?", a: "Prompt injection, tool/exfiltration patterns, and unsafe agent behaviours aligned with OWASP LLM Top 10 themes." },
+    { q: "Is it a penetration test certificate?", a: "No. Findings are decision-support for builders; they are not a certified pentest report." },
+    { q: "Does Demo mode call live AI?", a: "Explicit Demo returns labelled mock results without live calls." },
+    { q: "Which frameworks?", a: "Any agent exposing system prompts and tool lists (LangChain, custom stacks, etc.)." },
+    { q: "How does it relate to OWASP?", a: "Rule IDs reference LLM01 and related categories where applicable; see owasp.org LLM Top 10." },
+    { q: "Can I export runs?", a: "Runs persist with runId and rulesetVersion for audit trails when APIs are enabled." },
+  ],
   features: [
   "Identify likely attack vectors against your agent",
   "Simulate prompt-injection and tool-abuse risks",

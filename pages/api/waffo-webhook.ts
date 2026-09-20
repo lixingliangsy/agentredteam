@@ -1,41 +1,34 @@
+// pages/api/waffo-webhook.ts — agentredteam Waffo webhook receiver (PRODUCTION-HARDENED).
+// 使用 @waffo/pancake-ts SDK 的 verifyWebhook 进行 RSA-SHA256 验签。
+// Fail-closed: 无配置 → 401；签名错误 → 401；幂等性去重 + Umami 收入转发。
 import type { NextApiRequest, NextApiResponse } from 'next'
 import crypto from 'crypto'
 import fs from 'fs'
 import path from 'path'
+import { verifyWebhook } from '@waffo/pancake-ts'
 
 export const config = { api: { bodyParser: false } }
 
-// Per-app slug — used as the Umami `hostname` / `item_id` fallback. The Waffo
-// Pancake webhook payload carries NO product slug, so revenue is attributed to
-// the app itself.
 const APP_SLUG = 'agentredteam'
 
 const UMAMI_URL = (process.env.NEXT_PUBLIC_UMAMI_URL || '').replace(/\/$/, '')
 const UMAMI_ID = process.env.NEXT_PUBLIC_UMAMI_ID
 
-// --- Dual-mode webhook verification ---
-// Waffo may sign webhooks with EITHER:
-//   (A) HMAC-SHA256 shared secret  -> set WAFFO_WEBHOOK_SECRET
-//   (B) RSA-SHA256 (private key signs, you hold the public key) -> set
-//       WAFFO_WEBHO_PUBLIC_KEY (PEM) or drop waffo-webhook-public.pem in root.
-// The user only has an RSA public key from the Waffo dashboard, so we support
-// both. If NO key is configured we forward UNVERIFIED (best-effort) so revenue
-// tracking never silently breaks.
-const WAFFO_WEBHOOK_SECRET = process.env.WAFFO_WEBHOOK_SECRET
-const WAFFO_WEBHO_PUBLIC_KEY = loadPublicKey()
+// Fail-closed: 必须配置至少一个 key 才能验签
+const HAS_WEBHOOK_KEY =
+  !!process.env.WAFFO_WEBHOOK_SECRET ||
+  !!process.env.WAFFO_WEBHOOK_PROD_PUBLIC_KEY ||
+  !!process.env.WAFFO_WEBHOOK_TEST_PUBLIC_KEY
 
-// Revenue events that must be forwarded to Umami as a `purchase`.
 const PURCHASE_EVENTS = new Set([
   'order.completed',
   'subscription.activated',
   'subscription.payment_succeeded',
-  // Defensive: SDK WebhookEventType enum spellings, in case Waffo emits them.
   'OrderCompleted',
   'SubscriptionActivated',
   'SubscriptionPaymentSucceeded',
 ])
 
-// Refund events: log only, never forward revenue to Umami.
 const REFUND_EVENTS = new Set([
   'refund.succeeded',
   'refund.failed',
@@ -43,13 +36,11 @@ const REFUND_EVENTS = new Set([
   'RefundFailed',
 ])
 
-// Read the raw body (Pages Router requires bodyParser:false so we can verify
-// the exact bytes against the HMAC signature).
-function readRaw(req: NextApiRequest): Promise<Buffer> {
+function readRaw(req: NextApiRequest): Promise<string> {
   return new Promise((resolve, reject) => {
-    const chunks: Buffer[] = []
-    req.on('data', (c: Buffer) => chunks.push(c))
-    req.on('end', () => resolve(Buffer.concat(chunks)))
+    let data = ''
+    req.on('data', (chunk) => (data += chunk))
+    req.on('end', () => resolve(data))
     req.on('error', reject)
   })
 }
@@ -62,101 +53,6 @@ function getSignature(req: NextApiRequest): string | null {
   )
 }
 
-// HMAC-SHA256 verification, per docs.waffo.ai/zh/features/integrations.
-// The Waffo signature header may be raw hex, `t=<ts>,v1=<sig>`, or `sha256=<sig>`.
-function hmacVerify(payload: string, signatureHeader: string | null, secret: string): boolean {
-  if (!signatureHeader || !secret) return false
-
-  // Extract the signature portion (strip t= / v1= / sha256= prefixes).
-  let sig = signatureHeader.trim()
-  const v1 = /(?:^|,)v1=([^,\s]+)/i.exec(sig)
-  if (v1) sig = v1[1].trim()
-  else {
-    const sha = /sha256=([^,\s]+)/i.exec(sig)
-    if (sha) sig = sha[1].trim()
-    else sig = sig.replace(/^t=\d+,?/i, '').trim()
-  }
-  if (!sig) return false
-
-  const expectedHex = crypto.createHmac('sha256', secret).update(payload).digest('hex')
-  const expectedB64 = crypto.createHmac('sha256', secret).update(payload).digest('base64')
-
-  for (const expected of [expectedHex, expectedB64]) {
-    try {
-      if (
-        sig.length === expected.length &&
-        crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))
-      ) {
-        return true
-      }
-    } catch {
-      /* try next encoding */
-    }
-    try {
-      const sb = Buffer.from(sig, 'base64')
-      const eb = Buffer.from(expected, 'base64')
-      if (sb.length && eb.length && sb.length === eb.length && crypto.timingSafeEqual(sb, eb)) {
-        return true
-      }
-    } catch {
-      /* try next encoding */
-    }
-  }
-  return false
-}
-
-// Load the RSA public key used to verify Waffo's RSA-SHA256 webhook signature.
-// Priority: env WAFFO_WEBHO_PUBLIC_KEY (PEM) -> fallback waffo-webhook-public.pem
-// in the app root.
-function loadPublicKey(): string | null {
-  const envKey = process.env.WAFFO_WEBHO_PUBLIC_KEY
-  if (envKey) return envKey
-  try {
-    return fs.readFileSync(path.join(process.cwd(), 'waffo-webhook-public.pem'), 'utf8')
-  } catch {
-    return null
-  }
-}
-
-// RSA-SHA256 verification. Waffo signs the raw body with its private key; the
-// signature (base64 or hex) is carried in the x-waffo-signature header.
-function rsaVerify(payload: string, signatureHeader: string | null, pubKey: string): boolean {
-  if (!signatureHeader || !pubKey) return false
-  let sig = signatureHeader.trim()
-  const v1 = /(?:^|,)v1=([^,\s]+)/i.exec(sig)
-  if (v1) sig = v1[1].trim()
-  else {
-    const sha = /sha256=([^,\s]+)/i.exec(sig)
-    if (sha) sig = sha[1].trim()
-    else sig = sig.replace(/^t=\d+,?/i, '').trim()
-  }
-  if (!sig) return false
-  let sigBuf: Buffer
-  try {
-    sigBuf = Buffer.from(sig, 'base64')
-    if (sigBuf.length === 0) sigBuf = Buffer.from(sig, 'hex')
-  } catch {
-    sigBuf = Buffer.from(sig, 'hex')
-  }
-  try {
-    return crypto.verify(
-      'sha256',
-      Buffer.from(payload),
-      { key: pubKey, padding: crypto.constants.RSA_PKCS1_PADDING },
-      sigBuf,
-    )
-  } catch {
-    return false
-  }
-}
-
-// --- Persistent delivery dedup (event.id + orderId) ---
-// In-memory `seen` Set is wiped on Vercel cold starts. Persist delivery keys
-// to .data/waffo-deliveries.jsonl so retries don't double-count revenue
-// in Umami. NOTE: Vercel FS is read-only except /tmp, so this is minimum
-// hardening; true cross-cold-start idempotency needs Vercel KV / Upstash Redis.
-// Blast radius here is analytics double-counting only, not lost or
-// double-charged orders.
 const DELIVERY_LOG = path.join(process.cwd(), '.data/waffo-deliveries.jsonl')
 
 function loadDeliveryKeys(): Set<string> {
@@ -171,9 +67,7 @@ function loadDeliveryKeys(): Set<string> {
         const r = JSON.parse(l)
         if (r.eventId) s.add(r.eventId)
         if (r.orderId) s.add('order:' + r.orderId)
-      } catch {
-        /* skip malformed line */
-      }
+      } catch { /* skip */ }
     }
     return s
   } catch {
@@ -197,8 +91,8 @@ function recordDelivery(r: {
   currency?: string
 }) {
   try {
-    const row = { eventId: r.eventId, orderId: r.orderId, type: r.type, amount: r.amount, currency: r.currency, ts: Date.now() }
-    fs.appendFileSync(DELIVERY_LOG, JSON.stringify(row) + '\n')
+    const row = { ...r, ts: Date.now() }
+    try { fs.appendFileSync(DELIVERY_LOG, JSON.stringify(row) + '\n') } catch (e) { /* read-only FS (serverless): best effort */ }
   } catch (e) {
     console.error('[waffo-webhook] delivery log write failed', e)
   }
@@ -212,7 +106,7 @@ async function forwardToUmami(p: {
   item_name: string
 }) {
   if (!UMAMI_ID || !UMAMI_URL) {
-    console.warn('[waffo-webhook] UMAMI env not set; skipping purchase forward (no crash)')
+    console.warn('[waffo-webhook] UMAMI env not set; skipping purchase forward')
     return
   }
   const body = {
@@ -247,75 +141,51 @@ async function forwardToUmami(p: {
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
-  const raw = (await readRaw(req)).toString('utf8')
+  const raw = await readRaw(req)
 
-  // --- Signature verification (dual-mode: HMAC secret OR RSA public key) ---
-  // Verify when a key is available, but NEVER drop a revenue event on
-  // verification failure: forward it UNVERIFIED and log a prominent ERROR so
-  // the operator can spot the mismatch. For a solo founder's analytics board,
-  // not losing real revenue events outweighs strict forgery rejection.
-  // SECURITY (consistent with aiactradar hardening, 2026-07-25): fail-closed.
-  // Reject (401) when no key is configured OR when signature verification fails.
-  // Before deploying, inject WAFFO_WEBHOOK_PROD_PUBLIC_KEY / WAFFO_WEBHOOK_TEST_PUBLIC_KEY
-  // (or WAFFO_WEBHOOK_SECRET) via Vercel env — otherwise EVERY event 401s
-  // (visible in function logs; never silent). This closes the old
-  // "forward UNVERIFIED" data-integrity gap.
-  let verified = false
-  let verifyMode = 'none'
-  if (WAFFO_WEBHOOK_SECRET) {
-    verifyMode = 'hmac'
-    verified = hmacVerify(raw, getSignature(req), WAFFO_WEBHOOK_SECRET)
-  } else if (WAFFO_WEBHO_PUBLIC_KEY) {
-    verifyMode = 'rsa'
-    verified = rsaVerify(raw, getSignature(req), WAFFO_WEBHO_PUBLIC_KEY)
-  }
-  if (verifyMode === 'none') {
-    console.error('[waffo-webhook] SECURITY: no webhook key configured; failing closed (401). Inject WAFFO_WEBHOOK_*_PUBLIC_KEY or WAFFO_WEBHOOK_SECRET before deploy.')
+  // Fail-closed: 无配置 → 401
+  if (!HAS_WEBHOOK_KEY) {
+    console.error('[waffo-webhook] no webhook key configured; failing closed (401).')
     return res.status(401).json({ error: 'Webhook verification not configured' })
   }
-  if (!verified) {
-    console.error(`[waffo-webhook] ${verifyMode} signature verification FAILED; rejecting (401, fail-closed).`)
-    return res.status(401).json({ error: 'Invalid signature' })
-  }
 
-  // --- Parse payload ---
+  const sig = getSignature(req)
+  if (!sig) return res.status(401).end('Missing signature')
+
+  // SDK 验签 (内置 PROD/TEST 公钥自动尝试)
   let event: any
   try {
-    event = JSON.parse(raw)
-  } catch (e) {
-    console.error('[waffo-webhook] bad JSON body; still 200')
-    return res.status(200).json({ received: true, verified })
+    event = verifyWebhook(raw, sig)
+  } catch {
+    return res.status(401).end('Invalid signature')
   }
 
-  const eventType: string = event?.eventType || event?.type || ''
+  const eventType: string = event?.eventType || ''
   const data: any = event?.data || {}
 
-  // Refunds: log only, never forward revenue.
+  // Refunds: log only, never forward
   if (REFUND_EVENTS.has(eventType)) {
     console.log(`[waffo-webhook] refund event (not forwarded): ${eventType}`, {
       orderId: data.orderId,
-      eventId: event?.eventId,
     })
-    return res.status(200).json({ received: true, verified, kind: 'refund' })
+    return res.status(200).json({ received: true, verified: true, kind: 'refund' })
   }
 
-  // Revenue events → forward a `purchase` event to Umami (with persistent dedup).
+  // Revenue events → forward to Umami with dedup
   if (PURCHASE_EVENTS.has(eventType)) {
-    const eventId = event?.id || event?.eventId
+    const eventId = event?.id
     const orderId = data?.orderId
     if (isDuplicate(eventId, orderId)) {
       console.log('[waffo-webhook] duplicate delivery; skipping')
-      return res.status(200).json({ received: true, verified, dup: true })
+      return res.status(200).json({ received: true, verified: true, dup: true })
     }
     const currency = String(data?.currency || 'USD').toUpperCase()
-    const value = String(data?.amount ?? 0) // amount is a NUMBER per spec → coerce to string
-    const transaction_id = data?.orderId || event?.eventId || `waffo_${Date.now()}`
+    const value = String(data?.amount ?? 0)
+    const transaction_id = orderId || eventId || `waffo_${Date.now()}`
     const item_name = data?.productName || APP_SLUG
-    const item_id = APP_SLUG // no product slug in the payload
     recordDelivery({ eventId, orderId, type: eventType, amount: value, currency })
-    await forwardToUmami({ currency, value, transaction_id, item_id, item_name })
+    await forwardToUmami({ currency, value, transaction_id, item_id: APP_SLUG, item_name })
   }
 
-  // Always 200 so Waffo does not retry-loop.
-  return res.status(200).json({ received: true, verified })
+  return res.status(200).json({ received: true, verified: true })
 }

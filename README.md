@@ -1,35 +1,14 @@
-# AgentRedTeam
+# AgentRedTeam by LX AI
 
-> Break your AI agents before attackers do.
->
-> AgentRedTeam runs automated adversarial simulations against your autonomous agents - prompt injection, tool abuse, data exfiltration - and delivers a prioritized vulnerability report so you can ship with confidence.
+A red-teaming toolkit for AI agents: prompt-injection probes, safety evals, and failure reporting.
 
-AI-powered micro-SaaS — part of the OPC product factory. Web-first (Next.js 14),
-deployable to Vercel, subscription-ready.
+Part of the [LX AI Micro-SaaS Factory](https://lxsaihub.com) — a studio shipping focused developer & compliance tools.
 
-## Run locally
+- Live product: https://agentredteam.lxsaihub.com
+- Factory home: https://lxsaihub.com
 
-```bash
-npm install
-cp .env.example .env.local   # optional: add OPENAI_API_KEY for real AI
-npm run dev                  # http://localhost:3000
-```
+AgentRedTeam helps teams ship safer software without a compliance or security hire.
+Built with Next.js. Subscriptions are processed via Waffo.
 
-Without an API key the app runs in **Mock mode** (returns a demo output).
-
-## Build & deploy (Vercel)
-
-```bash
-npm run build
-# Vercel: import repo, set framework = Next.js, root = 12_Micro_SaaS出海/agentredteam
-```
-
-## Payments (subscription)
-
-Wire Stripe or Waffo in `pages/api/checkout` (template not included — add per product).
-Web-first checkout keeps fees at 2–5% and avoids the 30% app-store cut.
-
-## Config
-
-All product-specific text lives in `lib/product.ts` (name, inputs, system prompt,
-pricing, mock). To clone a new product, copy this folder and edit `lib/product.ts`.
+> Maintained by LX AI (李星亮). This project is not affiliated with any
+> similarly named third-party product or organization.

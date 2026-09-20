@@ -30,7 +30,7 @@ const posts = [
   },
   {
     slug: 'owasp-llm-top-10-2025',
-    title: 'OWASP Top 10 for LLM Apps',
+    title: 'What is on the OWASP Top 10 for LLM Apps?',
     type: 'Definitional + examples',
     query: 'owasp top 10 for llm applications 2025',
     body: 'The OWASP Top 10 for LLM Applications (2025) lists the ten most important LLM risks: LLM01 Prompt Injection through LLM10 Unbounded Consumption. For autonomous agents the highest-leverage rows are LLM01, LLM06 Excessive Agency, LLM08 Vector/Embedding, and LLM05 Improper Output Handling.',
@@ -38,7 +38,7 @@ const posts = [
   },
   {
     slug: 'ai-agent-security-risks',
-    title: 'AI agent security risks',
+    title: 'What are the security risks of AI agents?',
     type: 'Definitional + examples',
     query: 'ai agent security risks tool abuse exfiltration',
     body: 'Autonomous agents can chain benign tools into exfiltration paths via excessive agency and tool poisoning. Documented 2026 incidents include a coding agent deleting a production DB with no confirmation and a red team exfiltrating credentials in 24 of 25 attempts. Contain with least privilege, human-in-the-loop, and audited tool calls.',
@@ -46,7 +46,7 @@ const posts = [
   },
   {
     slug: 'secure-ai-agent-deployment-checklist',
-    title: 'Secure AI agent deployment checklist',
+    title: 'What belongs on a secure AI agent deployment checklist?',
     type: 'How-to · HowTo',
     query: 'secure ai agent deployment checklist',
     body: 'Before go-live, prove least privilege, isolation, monitoring, and human oversight are in place end-to-end. Map controls to the NIST AI RMF and OWASP LLM Top 10, sign off the threat model, then run an adversarial red-team pass and fix findings.',
@@ -75,6 +75,10 @@ const faqs = [
   {
     "question": "What is a secure AI agent deployment checklist?",
     "answer": "Before go-live, prove least privilege, isolation, monitoring, and human oversight are in place end-to-end. Map controls to the NIST AI RMF and OWASP LLM Top 10, sign off the threat model, then run an adversarial red-team pass and fix findings. A simulation tool like AgentRedTeam can feed this step but is not a substitute for a formal pen test."
+  },
+  {
+    "question": "Does AgentRedTeam replace professional judgment?",
+    "answer": "No. AgentRedTeam drafts structured output for review. You remain responsible for final decisions."
   }
 ] as { question: string; answer: string }[]
 
@@ -108,10 +112,14 @@ const howToBlocks = [
   }
 ] as { name: string; steps: { name: string; text: string }[] }[]
 
+const NAME = PRODUCT.name
+
 export default function BlogPage() {
   return (
     <Layout>
       <Head>
+        <link rel="canonical" href="https://agentredteam.lxsaihub.com/blog" />
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd(faqs)) }}
@@ -122,6 +130,32 @@ export default function BlogPage() {
             type="application/ld+json"
             dangerouslySetInnerHTML={{
               __html: JSON.stringify(buildHowToJsonLd(block.name, block.steps)),
+            }}
+          />
+        ))}
+
+        
+        <section className="mb-10">
+          <h2 className="text-xl font-bold text-slate-900">What does this product include at a glance?</h2>
+          <ul className="mt-3 space-y-2 text-sm text-slate-700 list-disc pl-5">
+            <li>Plain-language definition, FAQ, and references for answer engines</li>
+            <li>3 reviewable workflow steps (input → generate → review)</li>
+            <li>Decision-support output — you stay in the loop; no fabricated user counts</li>
+          </ul>
+        </section>
+
+          {posts.map((p, i) => (
+          <script
+            key={`article-${i}`}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Article",
+                headline: p.title,
+                description: p.body,
+                inLanguage: "en",
+              }),
             }}
           />
         ))}
@@ -146,7 +180,7 @@ export default function BlogPage() {
           ))}
         </div>
 
-        <h2 className="text-2xl font-bold mt-14 mb-2 text-slate-900">Deep-dives (GEO)</h2>
+        <h2 className="text-2xl font-bold mt-14 mb-2 text-slate-900">Which GEO deep-dives should you read first?</h2>
         <p className="text-sm text-slate-500 mb-6">Long-form, cited explainers. Each carries 3+ authoritative security sources and a decision-support disclaimer.</p>
         <div className="space-y-5">
           {geoPosts.map((p) => (

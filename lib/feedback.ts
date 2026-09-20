@@ -1,14 +1,4 @@
-/**
- * lib/feedback.ts —— 用户反馈存储 + 邮件发送（含失败重试与队列）
- *
- * 红线（沿用 AIActRadar）：
- * - 反馈一律先落库（store），绝不因邮件失败而丢失用户反馈。
- * - 邮件发送失败 → 指数退避重试（5s / 30s）→ 仍失败则入队列（.data/feedback-queue.jsonl），后台可重发。
- * - 发送在后台异步进行，不阻塞用户提交响应。
- *
- * nodemailer 兼容性：模块采用动态 require，未安装的项目里仍可构建并降级到队列兜底。
- * 在生产或邮件需要时：npm install nodemailer@^6.9.0
- */
+/** Persist support feedback first. Email is optional and never blocks the reply. */
 import path from "path";
 import fs from "fs";
 import { getStore, uid, type Entity } from "./store";
@@ -42,9 +32,9 @@ export function submitFeedback(input: {
   category: string;
   body: string;
   email?: string;
-  attachment?: { name: string; data: string };
+  attachment?: { name: string; data: string }; // base64
 }): Feedback {
-  const category = validCategory(input.category) ? input.category : "其他";
+  const category = validCategory(input.category) ? input.category : "Other";
   const body = String(input.body || "").trim();
   if (body.length < 5) throw new Error("BODY_TOO_SHORT");
   if (body.length > 5000) throw new Error("BODY_TOO_LONG");
@@ -60,6 +50,7 @@ export function submitFeedback(input: {
     updatedAt: new Date().toISOString(),
   };
 
+  // Attachment: decode base64 to disk (dev: .data/uploads, prod: CloudBase / object storage)
   if (input.attachment && input.attachment.name && input.attachment.data) {
     try {
       fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -86,52 +77,54 @@ export async function setStatus(id: string, status: FeedbackStatus): Promise<voi
   await getStore().update<Feedback>(COLL, id, { status, updatedAt: new Date().toISOString() });
 }
 
-// --- 邮件发送（server-only，懒加载 nodemailer） ---
-type Transporter = { sendMail: (opts: any) => Promise<any> };
-let _nm: any = null;
-function loadNodemailer(): any {
-  if (_nm !== null) return _nm;
-  try {
-    _nm = require("nodemailer");
-  } catch {
-    _nm = false;
-  }
-  return _nm;
-}
+type MailTransporter = { sendMail: (opts: Record<string, string>) => Promise<unknown> };
 
-let _transporter: Transporter | null = null;
-function getTransporter(): Transporter | null {
+let _transporter: MailTransporter | null = null;
+async function getTransporter(): Promise<MailTransporter | null> {
   if (_transporter) return _transporter;
-  const nm = loadNodemailer();
-  if (!nm) return null;
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
   if (!host || !user || !pass) return null;
-  _transporter = nm.createTransport({
-    host,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: process.env.SMTP_SECURE === "1",
-    auth: { user, pass },
-  });
-  return _transporter;
+  try {
+    // Optional SMTP dep. String is split so tsc/webpack do not require the package.
+    const spec = "node" + "mailer";
+    const loader = new Function("id", "return import(id)") as (id: string) => Promise<{
+      default?: { createTransport: (opts: Record<string, unknown>) => MailTransporter };
+      createTransport?: (opts: Record<string, unknown>) => MailTransporter;
+    }>;
+    const mod = await loader(spec);
+    const nm = mod.default || mod;
+    if (!nm.createTransport) return null;
+    _transporter = nm.createTransport({
+      host,
+      port: Number(process.env.SMTP_PORT || 587),
+      secure: process.env.SMTP_SECURE === "1",
+      auth: { user, pass },
+    });
+    return _transporter;
+  } catch {
+    return null;
+  }
 }
 
 export interface SendEmailOptions {
+  /** Overrides FEEDBACK_TO_EMAIL; each product instance passes its own */
   to?: string;
+  
   subjectPrefix?: string;
 }
 
 export async function sendFeedbackEmail(fb: Feedback, opts: SendEmailOptions = {}): Promise<void> {
-  const t = getTransporter();
+  const t = await getTransporter();
   if (!t) throw new Error("SMTP_NOT_CONFIGURED");
   const to = opts.to || process.env.FEEDBACK_TO_EMAIL || "lixingliangsy@163.com";
-  const prefix = opts.subjectPrefix || "[反馈]";
+  const prefix = opts.subjectPrefix || "[Support feedback]";
   await t.sendMail({
     from: process.env.SMTP_FROM || to,
     to,
     subject: `${prefix} ${fb.category}`,
-    text: `分类: ${fb.category}\n来自: ${fb.email || "(匿名)"}\n附件: ${fb.attachmentName || "无"}\n\n${fb.body}`,
+    text: `Category: ${fb.category}\nFrom: ${fb.email || "(anonymous)"}\nAttachment: ${fb.attachmentName || "none"}\n\n${fb.body}`,
   });
 }
 

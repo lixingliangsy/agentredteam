@@ -1,6 +1,3 @@
-/**
- * embed/chat.tsx 模板 —— 跨站嵌入宿主页
- */
 import ChatWidget from "../../components/ChatWidget";
 import { SUPPORT } from "../../lib/support.config";
 

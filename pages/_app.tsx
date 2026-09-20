@@ -13,6 +13,16 @@ export default function App({ Component, pageProps }: AppProps) {
     <>
       <Head>
         <title>{SUPPORT.productName} · AI Agent Red Team</title>
+              <meta property="og:type" content="website" />
+        <meta property="og:title" content="AgentRedTeam" />
+        <meta property="og:description" content="AgentRedTeam runs automated adversarial simulations against your autonomous agents - prompt injection, tool abuse, data exfiltration - and delivers a prioritized vulnerability report so you can ship with confidence." />
+        <meta property="og:url" content="https://agentredteam.lxsaihub.com/" />
+        <meta property="og:image" content="https://agentredteam.lxsaihub.com/og.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="AgentRedTeam" />
+        <meta name="twitter:description" content="AgentRedTeam runs automated adversarial simulations against your autonomous agents - prompt injection, tool abuse, data exfiltration - and delivers a prioritized vulnerability report so you can ship with confidence." />
+        <meta name="twitter:image" content="https://agentredteam.lxsaihub.com/og.png" />
+                                        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AgentRedTeam","url":"https://agentredteam.lxsaihub.com/","description":"AgentRedTeam runs automated adversarial simulations against your autonomous agents - prompt injection, tool abuse, data exfiltration - and delivers a prioritized vulnerability report so you can ship with confidence.","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","priceCurrency":"USD","price":"0","availability":"https://schema.org/OnlineOnly"}}' }} />
       </Head>
       {UMAMI_ID && (
         <Script

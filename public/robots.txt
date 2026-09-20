@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
-Sitemap: https://agentredteam.com/sitemap.xml
+
+# LLM / AI answer-engine indexing
+LLM-Content: https://agentredteam.lxsaihub.com/llms.txt
+
+Sitemap: https://agentredteam.lxsaihub.com/sitemap.xml

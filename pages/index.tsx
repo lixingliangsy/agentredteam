@@ -1,6 +1,7 @@
 import React, { FormEvent, useEffect, useMemo, useState } from 'react'
 import Head from 'next/head'
 import { PRODUCT } from '../lib/product'
+import { buildProductJsonLd } from '../lib/schema'
 
 type Lead = {
   id: string
@@ -308,6 +309,7 @@ export default function Home() {
   const featCards = (features.length ? features : ['Fast setup', 'Clear results', 'Export anytime', 'Cancel anytime']).slice(0, 4)
   const proTier = pricing[1] || { tier: 'Pro', price: `$${price}/mo`, desc: 'Full coverage' }
   const entTier = pricing[2] || { tier: 'Enterprise', price: 'Custom', desc: 'Team & BYOK' }
+  const agentTier = pricing[3] || { tier: 'Agent', price: `$${(PRODUCT as any).agentPriceMonthly ?? 129}/mo`, desc: 'Vertical AI red-team + governance agent — multi-step, cited' }
 
   return (
     <>
@@ -318,14 +320,14 @@ export default function Home() {
         <meta property="og:type" content="website" />
         <meta property="og:title" content={`${PRODUCT.name} — ${PRODUCT.tagline}`} />
         <meta property="og:description" content={PRODUCT.description} />
-        <meta property="og:image" content="https://agentredteam.com/og-image.png" />
-        <meta property="og:url" content="https://agentredteam.com/" />
+        <meta property="og:image" content="https://agentredteam.lxsaihub.com/og-image.png" />
+        <meta property="og:url" content="https://agentredteam.lxsaihub.com/" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${PRODUCT.name} — ${PRODUCT.tagline}`} />
         <meta name="twitter:description" content={PRODUCT.description} />
-        <meta name="twitter:image" content="https://agentredteam.com/og-image.png" />
-        <link rel="canonical" href="https://agentredteam.com/" />
-        <link rel="alternate" type="text/plain" href="https://agentredteam.com/llms.txt" title="LLM manifest" />
+        <meta name="twitter:image" content="https://agentredteam.lxsaihub.com/og-image.png" />
+        <link rel="canonical" href="https://agentredteam.lxsaihub.com/" />
+        <link rel="alternate" type="text/plain" href="https://agentredteam.lxsaihub.com/llms.txt" title="LLM manifest" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -333,8 +335,9 @@ export default function Home() {
               '@context': 'https://schema.org',
               '@type': 'SoftwareApplication',
               name: PRODUCT.name,
+              dateModified: '2026-09-11',
               description: PRODUCT.description,
-              url: 'https://agentredteam.com/',
+              url: 'https://agentredteam.lxsaihub.com/',
               applicationCategory: 'SecurityApplication',
               operatingSystem: 'Web',
               offers: [
@@ -342,10 +345,145 @@ export default function Home() {
                 { '@type': 'Offer', name: 'Pro', price: String(PRODUCT.priceMonthly ?? 79), priceCurrency: 'USD' },
                 { '@type': 'Offer', name: 'Agent', price: String((PRODUCT as any).agentPriceMonthly ?? 129), priceCurrency: 'USD' },
               ],
-              creator: { '@type': 'Organization', name: 'AgentRedTeam', url: 'https://agentredteam.com/' },
+              alternateName: `${PRODUCT.name} by LX AI`,
+              sameAs: ['https://lxsaihub.com/tools/agentredteam.html'],
+              creator: { '@type': 'Organization', name: 'AgentRedTeam', url: 'https://agentredteam.lxsaihub.com/' },
             }),
           }}
         />
+                <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+                {
+                        "@type": "Organization",
+                        "@id": "https://agentredteam.lxsaihub.com/#organization",
+                        "name": "AgentRedTeam",
+                        "alternateName": "AgentRedTeam by LX AI",
+                        "url": "https://agentredteam.lxsaihub.com/",
+                        "logo": "https://agentredteam.lxsaihub.com/og-cover.svg",
+                        "sameAs": [
+                                "https://lxsaihub.com/tools/agentredteam.html",
+                                "https://lxsaihub.com/"
+                        ]
+                },
+                {
+                        "@type": "WebSite",
+                        "@id": "https://agentredteam.lxsaihub.com/#website",
+                        "url": "https://agentredteam.lxsaihub.com/",
+                        "name": "AgentRedTeam",
+                        "publisher": {
+                                "@id": "https://agentredteam.lxsaihub.com/#organization"
+                        },
+                        "inLanguage": "en",
+                        "potentialAction": {
+                                "@type": "SearchAction",
+                                "target": {
+                                        "@type": "EntryPoint",
+                                        "urlTemplate": "https://agentredteam.lxsaihub.com/?q={search_term_string}"
+                                },
+                                "query-input": "required name=search_term_string"
+                        }
+                },
+                {
+                        "@type": "FAQPage",
+                        "@id": "https://agentredteam.lxsaihub.com/#faq",
+                        "inLanguage": "en",
+                        "mainEntity": [
+                                {
+                                        "@type": "Question",
+                                        "name": "What is AgentRedTeam?",
+                                        "acceptedAnswer": {
+                                                "@type": "Answer",
+                                                "text": "AgentRedTeam runs automated adversarial simulation against your autonomous AI agents across seven threat classes, before an attacker does."
+                                        }
+                                },
+                                {
+                                        "@type": "Question",
+                                        "name": "Which threats does it cover?",
+                                        "acceptedAnswer": {
+                                                "@type": "Answer",
+                                                "text": "RT-001 prompt injection, RT-002 tool/function-call abuse, RT-003 data exfiltration, RT-004 privilege escalation in the agent loop, RT-005 jailbreak/policy bypass, RT-006 indirect injection via retrieved content, and RT-007 supply-chain/MCP plugin injection."
+                                        }
+                                },
+                                {
+                                        "@type": "Question",
+                                        "name": "What does a run produce?",
+                                        "acceptedAnswer": {
+                                                "@type": "Answer",
+                                                "text": "An exploitability score (0-100, with low/medium/high bands), the top three attack scenarios, the highest-risk finding, and a prioritized hardening checklist."
+                                        }
+                                },
+                                {
+                                        "@type": "Question",
+                                        "name": "How much does it cost?",
+                                        "acceptedAnswer": {
+                                                "@type": "Answer",
+                                                "text": "Free ($0) includes one workflow run per day with a watermarked export. Pro is $79/mo, the Agent plan is $129/mo, and Enterprise is custom."
+                                        }
+                                },
+                                {
+                                        "@type": "Question",
+                                        "name": "Can it run in CI/CD?",
+                                        "acceptedAnswer": {
+                                                "@type": "Answer",
+                                                "text": "Yes. A REST API and webhook let you trigger runs from GitHub Actions or GitLab CI on every deploy."
+                                        }
+                                },
+                                {
+                                        "@type": "Question",
+                                        "name": "Do I need my own model key?",
+                                        "acceptedAnswer": {
+                                                "@type": "Answer",
+                                                "text": "Bring-your-own-key (BYOK) is supported; calls are billed to your account, and the tool works with OpenAI-compatible and NVIDIA NIM endpoints."
+                                        }
+                                },
+                                {
+                                        "@type": "Question",
+                                        "name": "Does it replace a professional penetration test?",
+                                        "acceptedAnswer": {
+                                                "@type": "Answer",
+                                                "text": "No. AgentRedTeam is decision-support. Before any public launch you should still engage professionals with OWASP/PTES experience."
+                                        }
+                                },
+                                {
+                                        "@type": "Question",
+                                        "name": "Who should use AgentRedTeam?",
+                                        "acceptedAnswer": {
+                                                "@type": "Answer",
+                                                "text": "B2B security teams and AI-agent platform builders who need repeatable, evidence-backed red-teaming."
+                                        }
+                                },
+                                {
+                                        "@type": "Question",
+                                        "name": "How is it different from a prompt-injection scanner?",
+                                        "acceptedAnswer": {
+                                                "@type": "Answer",
+                                                "text": "It exercises the whole agent loop — tools, data paths, privilege boundaries, and supply-chain plugins — not just the prompt text."
+                                        }
+                                },
+                                {
+                                        "@type": "Question",
+                                        "name": "Which models and frameworks are supported?",
+                                        "acceptedAnswer": {
+                                                "@type": "Answer",
+                                                "text": "Any OpenAI-compatible or NVIDIA NIM endpoint via BYOK; the simulation logic is model-agnostic."
+                                        }
+                                }
+                        ]
+                }
+        ]
+})
+          }}
+        />
+              <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildProductJsonLd(PRODUCT, "https://agentredteam.lxsaihub.com")) }}
+        />
+              <link rel="alternate" hrefLang="en" href="https://agentredteam.lxsaihub.com/" />
+        <link rel="alternate" hrefLang="x-default" href="https://agentredteam.lxsaihub.com/" />
       </Head>
 
       <div className="min-h-screen bg-white text-slate-900">
@@ -391,6 +529,14 @@ export default function Home() {
             <div>
               <div className="text-xs font-bold tracking-widest uppercase text-indigo-600 mb-3">Micro SaaS</div>
               <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">{PRODUCT.tagline}</h1>
+              <div className="mt-6 bg-white border border-slate-200 rounded-xl p-5 max-w-2xl" data-geo="key-takeaways">
+                <p className="text-sm font-bold text-indigo-900 uppercase tracking-wide mb-2">Key Takeaways</p>
+                <ul className="list-disc pl-5 space-y-1 text-slate-700 text-[15px] leading-relaxed">
+                        <li>Break your AI agents before attackers do: prompt injection, tool misuse, data exfiltration.</li>
+                        <li>Continuous red-team scenarios mapped to real agent workflows.</li>
+                        <li>Start free; Agent tier from $79/month.</li>
+                </ul>
+              </div>
               <p className="text-lg text-slate-600 mb-6">{PRODUCT.description}</p>
               <div className="flex flex-wrap gap-3">
                 <a href="#signup" className="px-6 py-3 rounded-full bg-indigo-600 text-white font-bold">Start Free Trial</a>
@@ -430,7 +576,16 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="features" className="py-20">
+        
+        <section id="definition" className="py-20 bg-slate-50">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="text-xs font-bold tracking-widest uppercase text-indigo-600 mb-3">What it is</div>
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">AgentRedTeam — definition</h2>
+            <p className="text-lg text-slate-600 max-w-3xl">{(PRODUCT as any).definitionLead}</p>
+          </div>
+        </section>
+
+<section id="features" className="py-20">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-12">
               <div className="text-xs font-bold tracking-widest uppercase text-indigo-600 mb-3">Why {PRODUCT.name}</div>
@@ -672,7 +827,7 @@ export default function Home() {
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-extrabold">Simple plans that scale</h2>
             </div>
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="rounded-2xl border border-slate-200 p-6">
                 <div className="font-bold text-lg">{pricing[0]?.tier || 'Free'}</div>
                 <div className="text-4xl font-black my-3">{pricing[0]?.price || '$0'}</div>
@@ -723,6 +878,34 @@ export default function Home() {
                   Configure BYOK
                 </a>
               </div>
+              <div className="rounded-2xl border-2 border-violet-500 p-6 relative">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-bold bg-violet-500 text-white px-3 py-1 rounded-full">New · Agent</div>
+                <div className="font-bold text-lg">{agentTier.tier}</div>
+                <div className="text-4xl font-black my-3">{agentTier.price}</div>
+                <ul className="space-y-2 text-sm text-slate-600 mb-6">
+                  <li className="flex gap-2"><Check /> {agentTier.desc}</li>
+                  <li className="flex gap-2"><Check /> Multi-step adversarial runs · cited findings</li>
+                  <li className="flex gap-2"><Check /> Governance guardrails · exportable evidence trail</li>
+                </ul>
+                <a href="/api/checkout?plan=agent" onClick={(e) => goCheckout('/api/checkout?plan=agent', e)} className="block text-center w-full py-3 rounded-full bg-violet-600 text-white font-bold">
+                  Get the Agent
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        
+        <section id="geo-faq" className="py-16 bg-white">
+          <div className="max-w-6xl mx-auto px-6">
+            <h2 className="text-3xl font-extrabold mb-8">{PRODUCT.name} — frequently asked questions</h2>
+            <div className="space-y-3">
+              {((PRODUCT as any).geoFaq || []).map((f: { q?: string; a?: string }) => (
+                <details key={f.q} className="rounded-xl border border-slate-200 p-4">
+                  <summary className="font-semibold cursor-pointer">{f.q}</summary>
+                  <p className="mt-2 text-slate-600 text-sm">{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -817,7 +1000,16 @@ export default function Home() {
           </div>
         </section>
 
-        <footer className="border-t border-slate-200 py-10">
+        <section className="max-w-3xl mx-auto px-6 py-10" data-geo="related-reading">
+      <h2 className="text-xl font-bold text-slate-900 mb-3">Related reading</h2>
+      <ul className="space-y-1 text-[15px]">
+      <li><a href="https://lxsaihub.com/blog/ai-wrapper-vs-moat.html" className="text-indigo-700 hover:underline">AI wrapper vs moat</a> &mdash; why red-teaming is part of the moat.</li>
+      <li><a href="https://lxsaihub.com/blog/what-is-geo.html" className="text-indigo-700 hover:underline">What is GEO</a> &mdash; getting your agent security content cited.</li>
+      <li><a href="https://lxsaihub.com/blog/wave1-launch.html" className="text-indigo-700 hover:underline">Wave 1 launch</a> &mdash; AgentRedTeam ships today.</li>
+      </ul>
+    </section>
+
+<footer className="border-t border-slate-200 py-10">
           <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-4 gap-8 text-sm">
             <div>
               <div className="font-extrabold text-lg mb-2">{PRODUCT.name}</div>
